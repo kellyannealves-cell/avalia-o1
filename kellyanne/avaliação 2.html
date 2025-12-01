@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Site Simples — Exemplo</title>
+  <style>
+    :root{--bg:#f6f8fb;--card:#fff;--accent:#0d6efd;--muted:#6b7280}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;background:var(--bg);color:#0f172a;line-height:1.45}
+    .container{max-width:1000px;margin:0 auto;padding:24px}
+
+    /* Header */
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:700}
+    .logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#6610f2);display:inline-block}
+    nav{display:flex;gap:12px}
+    nav a{color:var(--muted);text-decoration:none;padding:8px;border-radius:8px}
+    nav a:hover{background:rgba(13,110,253,0.08);color:var(--accent)}
+    .cta{background:var(--accent);color:#fff;padding:8px 12px;border-radius:8px;text-decoration:none}
+
+    /* Mobile menu */
+    .menu-btn{display:none;background:none;border:0;font-size:20px}
+    @media(max-width:720px){nav{display:none}.menu-btn{display:inline-block}}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 320px;gap:28px;align-items:center;margin:24px 0}
+    .hero h1{margin:0;font-size:32px}
+    .hero p{color:var(--muted);margin-top:8px}
+    .card{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 6px 18px rgba(15,23,42,0.06)}
+
+    /* Features */
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+    .feature h3{margin:0 0 6px 0}
+    .feature p{margin:0;color:var(--muted);font-size:14px}
+    @media(max-width:920px){.hero{grid-template-columns:1fr}.features{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:560px){.features{grid-template-columns:1fr}}
+
+    /* Footer */
+    footer{margin-top:28px;padding:18px 0;color:var(--muted);text-align:center;font-size:14px}
+
+    /* Simple form */
+    form{display:flex;flex-direction:column;gap:8px}
+    input,textarea{width:100%;padding:8px;border:1px solid #e6e9ef;border-radius:8px;font-size:14px}
+    button{background:var(--accent);color:#fff;border:0;padding:10px;border-radius:8px;cursor:pointer}
+
+    /* small helpers */
+    .row{display:flex;gap:12px}
+    .hidden{display:none}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <span class="logo" aria-hidden="true"></span>
+        <div>
+          <div>MeuSite</div>
+          <small style="color:var(--muted);font-weight:500">Um exemplo simples</small>
+        </div>
+      </div>
+
+      <nav aria-label="principal">
+        <a href="#home">Início</a>
+        <a href="#features">Recursos</a>
+        <a href="#contact">Contato</a>
+        <a class="cta" href="#contact">Fale conosco</a>
+      </nav>
+
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileNav">☰</button>
+    </header>
+
+    <main>
+      <section id="home" class="hero">
+        <div>
+          <h1>Site sobre Filmes e Seres Fantásticos</h1>
+          <p>Explore filmes, criaturas lendárias, personagens icônicos e universos fantásticos da cultura pop.</p>
+
+          <div class="features" id="features">
+            <div class="card feature">
+              <h3>Responsivo</h3>
+              <p>Funciona bem em celulares, tablets e desktops sem frameworks.</p>
+            </div>
+            <div class="card feature">
+              <h3>Leve</h3>
+              <p>HTML sem dependências externas — ótimo para desempenho.</p>
+            </div>
+            <div class="card feature">
+              <h3>Interativo</h3>
+              <p>Javascript mínimo para navegação e validação de formulário.</p>
+            </div>
+          </div>
+        </div>
+
+        <aside class="card">
+          <h3>Sobre o conteúdo</h3>
+          <p style="color:var(--muted);font-size:14px">Aqui você pode adicionar listas de filmes, descrições de criaturas míticas, fichas de personagens e muito mais.</p>
+          <hr style="border:none;border-top:1px solid #eef2f7;margin:12px 0">
+          <p style="font-size:13px;color:var(--muted)"><strong>Dica:</strong> personalize o site para criar um catálogo ou enciclopédia temática.</p>
+        </aside>
+      </section>
+
+      <section id="contact" style="margin-top:12px">
+        <div class="card">
+          <h2>Fale conosco</h2>
+          <form id="contactForm" novalidate>
+            <input type="text" id="name" placeholder="Seu nome" required />
+            <input type="email" id="email" placeholder="Seu e‑mail" required />
+            <textarea id="message" rows="4" placeholder="Mensagem" required></textarea>
+            <div class="row">
+              <button type="submit">Enviar</button>
+              <button type="button" id="resetBtn">Limpar</button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div>© <span id="year"></span> MeuSite • Feito com ❤️</div>
+    </footer>
+
+    <!-- mobile nav (rendered dynamically) -->
+    <div id="mobileNav" class="card hidden" style="position:fixed;right:16px;top:72px;width:220px;z-index:40">
+      <a href="#home">Início</a><br>
+      <a href="#features">Recursos</a><br>
+      <a href="#contact">Contato</a>
+    </div>
+  </div>
+
+  <script>
+    // data/UX
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // mobile menu toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileNav = document.getElementById('mobileNav');
+    menuBtn && menuBtn.addEventListener('click', ()=>{
+      const open = mobileNav.classList.toggle('hidden');
+      // aria-expanded should reflect whether menu is open (false when hidden)
+      menuBtn.setAttribute('aria-expanded', String(!mobileNav.classList.contains('hidden')));
+    });
+
+    // simple form validation + fake submit
+    const form = document.getElementById('contactForm');
+    form && form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      if(!name || !email || !message){
+        alert('Por favor, preencha todos os campos.');
+        return;
+      }
+      // email simple regex
+      const emailOk = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email);
+      if(!emailOk){ alert('Por favor, informe um e‑mail válido.'); return; }
+
+      // simulate send
+      alert('Mensagem enviada!\nObrigado, ' + name + '.');
+      form.reset();
+    });
+
+    // reset button
+    document.getElementById('resetBtn')?.addEventListener('click', ()=>document.getElementById('contactForm').reset());
+
+    // close mobile nav when clicking a link (progressive enhancement)
+    mobileNav.querySelectorAll('a').forEach(a=>a.addEventListener('click', ()=>mobileNav.classList.add('hidden')));
+  </script>
+</body>
+</html>
